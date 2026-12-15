@@ -1,7 +1,4 @@
 {
   "schema": 1,
-  "package": "ru.mariupol.transport",
-  "directVersion": "1.0.145",
-  "directCode": 146,
-  "directSha256": "77c1abad6a9b5e02f1cef6d7f1cd36529accda20a6603a9bde8328719a46de4a"
+  "package": "ru.mariupol.transport"
 }
