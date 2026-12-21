@@ -1,7 +1,7 @@
 {
   "version": 1,
   "channel": "id9310000367_gos",
-  "checkedAt": "2026-12-21T03:56:12Z",
+  "checkedAt": "2026-12-21T05:00:00Z",
   "items": [
     {
       "url": "https://max.ru/id9310000367_gos/AaJ9rr6JIcY",
@@ -29,6 +29,13 @@
   ],
   "secondaryItems": [],
   "dispatchItems": [
+    {
+      "url": "https://max.ru/id9311008760_gos/AaKW84UCHUI",
+      "kind": "Возобновление",
+      "title": "Движение возобновлено",
+      "text": "Движение по маршруту трамвая №1 «Трамвайное депо -  Городская больница  №2» возобновлено.\nИсточник: Единая диспетчерская служба.",
+      "publishedAt": "2026-12-21T04:54:31Z"
+    },
     {
       "url": "https://max.ru/id9311008760_gos/AaKWJeICIXQ",
       "kind": "Объезд",
@@ -209,7 +216,7 @@
   ],
   "edsMegaStat": {
     "month": "2026-12",
-    "attempts": 16,
-    "coveredAt": "2026-12-21T03:56:12Z"
+    "attempts": 17,
+    "coveredAt": "2026-12-21T05:00:00Z"
   }
 }
