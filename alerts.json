@@ -1,7 +1,7 @@
 {
   "version": 1,
   "channel": "id9310000367_gos",
-  "checkedAt": "2026-12-24T04:55:36Z",
+  "checkedAt": "2026-12-24T05:52:43Z",
   "items": [
     {
       "url": "https://max.ru/id9310000367_gos/AaJ9rr6JIcY",
@@ -29,6 +29,13 @@
   ],
   "secondaryItems": [],
   "dispatchItems": [
+    {
+      "url": "https://max.ru/id9311008760_gos/AaKmiwg_b9Q",
+      "kind": "Приостановка",
+      "title": "Временная приостановка движения",
+      "text": "Движение по маршруту трамвая №1 «Трамвайное депо -  Городская больница  №2» временно приостановлено.\nИсточник: Единая диспетчерская служба.",
+      "publishedAt": "2026-12-24T05:34:19Z"
+    },
     {
       "url": "https://max.ru/id9311008760_gos/AaKlzE2Ybzs",
       "kind": "Возобновление",
@@ -349,7 +356,7 @@
   ],
   "edsMegaStat": {
     "month": "2026-12",
-    "attempts": 86,
-    "coveredAt": "2026-12-24T04:55:36Z"
+    "attempts": 87,
+    "coveredAt": "2026-12-24T05:52:43Z"
   }
 }
