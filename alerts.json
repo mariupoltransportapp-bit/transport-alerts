@@ -1,7 +1,7 @@
 {
   "version": 1,
   "channel": "id9310000367_gos",
-  "checkedAt": "2026-12-30T07:44:56Z",
+  "checkedAt": "2026-12-30T08:13:17Z",
   "items": [
     {
       "url": "https://max.ru/id9310000367_gos/AaK8TC1qLaQ",
@@ -410,7 +410,7 @@
   ],
   "edsMegaStat": {
     "month": "2026-12",
-    "attempts": 222,
-    "coveredAt": "2026-12-30T07:06:11Z"
+    "attempts": 223,
+    "coveredAt": "2026-12-30T08:13:17Z"
   }
 }
