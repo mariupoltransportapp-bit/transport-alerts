@@ -1,0 +1,157 @@
+name: Holiday timetable 2027
+on:
+  push:
+    paths:
+      - '.github/workflows/holiday-timetable-2027.yml'
+  schedule:
+    - cron: '27 19,20,21 31 12 *'
+    - cron: '27 0,19,20,21 1-11 1 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate without changing production'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: holiday-timetable-2027
+  cancel-in-progress: false
+jobs:
+  holiday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Validate and publish when due
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          """Temporary schedule publication for 2027-01-01 through 2027-01-10.
+          The official tables are in https://mariupoltrans.tilda.ws/page502564203.html.
+          All currently supported directions are populated, including depot services.
+          The additional #13 depot->Semenенко direction at 06:29 on 01 Jan cannot
+          be added without a new APK; #68 depot route geometry is similarly unchanged.
+          """
+          import base64, copy, datetime as dt, gzip, hashlib, json, os, re, urllib.request
+          from zoneinfo import ZoneInfo
+          DATA = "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"
+          DATA_HASH = "2c4dcbc1bfbb05024a4f618783c70752e9c8c9fcc08ba6ae336b73a7a0be173b"
+          BASE_REF = "36b8a939084969923501327d892626ea4acb55dd"
+          BASE_BLOB = "72f4b81fae54540bc0966138c162e98077754b43"
+          REPO = "mariupoltransportapp-bit/transport-alerts"
+          CARD_URL = "https://max.ru/id9310000367_gos/AaLGK_OuIjU"
+          DATES = ["2027-01-01","2027-01-02","2027-01-11"]
+          STARTS = [dt.datetime(2026,12,31,22),dt.datetime(2027,1,1,22),dt.datetime(2027,1,10,22)]
+          raw = gzip.decompress(base64.b64decode(DATA))
+          assert hashlib.sha256(raw).hexdigest() == DATA_HASH
+          tables = json.loads(raw)
+          P1,P2 = tables["jan1"],tables["full"]
+          assert len(P1)==len(P2)==23
+          assert set(P1)==set(P2)
+          for k in P1:
+              assert set(P1[k])==set(P2[k])
+              for t in (P1[k],P2[k]):
+                  for a in t.values():
+                      assert isinstance(a,list) and a==sorted(set(a))
+                      assert all(re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]",v) for v in a)
+          assert sum(map(len,P1.values()))==128
+          MISSING=object()
+          def original_value(doc,k,i):
+              return doc["routes"].get(k,{}).get(i,MISSING)
+          def desired(phase,k,i,baseline):
+              if phase==2:return original_value(baseline,k,i)
+              return [copy.deepcopy((P1 if phase==0 else P2)[k][i]) for _ in range(7)]
+          def generate(doc,baseline,phase):
+              assert set(doc)=={"schema","revision","effectiveFrom","routes"} and doc["schema"]==2
+              assert isinstance(doc["revision"],int) and doc["revision"]>=5
+              out=copy.deepcopy(doc)
+              for k in P1:
+                  for i in P1[k]:
+                      cur=original_value(doc,k,i)
+                      options=[desired(p,k,i,baseline) for p in range(3)]
+                      if not any(cur==v for v in options):
+                          raise RuntimeError("Unexpected change to "+k+"/"+i+"; no overwrite")
+                      target=options[phase]
+                      if target is MISSING:
+                          if k in out["routes"]:out["routes"][k].pop(i,None)
+                      else:out["routes"].setdefault(k,{})[i]=copy.deepcopy(target)
+                  if k in out["routes"] and not out["routes"][k]:out["routes"].pop(k)
+              if out["routes"]!=doc["routes"]:
+                  if doc["effectiveFrom"]>DATES[phase]:raise RuntimeError("Unexpected future revision")
+                  out["revision"]=doc["revision"]+1
+                  out["effectiveFrom"]=DATES[phase]
+              assert len(json.dumps(out,ensure_ascii=False,separators=(",",":")).encode())<440*1024
+              return out
+          def select_phase(now):
+              if now<STARTS[0] or now>=dt.datetime(2027,1,13):return None
+              return max(i for i,t in enumerate(STARTS) if t<=now)
+          def run_tests(baseline):
+              assert baseline["revision"]==5
+              p1=generate(baseline,baseline,0);p2=generate(p1,baseline,1);back=generate(p2,baseline,2)
+              assert (p1["revision"],p2["revision"],back["revision"])==(6,7,8)
+              assert back["routes"]==baseline["routes"]
+              assert generate(p1,baseline,0)==p1
+              assert generate(p2,baseline,1)==p2
+              assert generate(back,baseline,2)==back
+              assert p1["routes"]["bus2"]["45"][4][0]=="07:21"
+              assert p2["routes"]["bus2"]["45"][4][0]=="05:43"
+              assert p1["routes"]["bus4"]["57"][4][0]=="07:16"
+              assert p2["routes"]["bus4"]["57"][4][0]=="05:07"
+              assert p1["routes"]["bus1"]["145"][0]==["05:10"]
+              assert p2["routes"]["bus20"]["184"][0]==["11:24","12:36","18:28"]
+              assert p2["routes"]["bus23"]["194"][0]==[]
+              assert p2["routes"]["bus68"]["307"][0]==["13:50"]
+              assert select_phase(dt.datetime(2026,12,30,22)) is None
+              assert select_phase(dt.datetime(2026,12,31,22))==0
+              assert select_phase(dt.datetime(2027,1,1,22))==1
+              assert select_phase(dt.datetime(2027,1,10,22))==2
+              assert select_phase(dt.datetime(2027,1,13)) is None
+              bad=copy.deepcopy(p1);bad["routes"]["bus2"]["45"]=[["12:34"]]*7
+              try:generate(bad,baseline,1)
+              except RuntimeError:pass
+              else:raise AssertionError("Conflict protection failed")
+              extra=copy.deepcopy(p1);extra["routes"]["minibus124"]["test"]=[["12:34"]]*7
+              assert generate(extra,baseline,2)["routes"]["minibus124"]["test"]==[["12:34"]]*7
+              print("Verified all 23 routes / 128 directions, phase transitions, idempotence, rollback, conflict guards.")
+          def api(path,body=None):
+              assert os.environ.get("GITHUB_REPOSITORY")==REPO
+              base="https://api.github.com/repos/"+REPO+"/contents/"
+              request=urllib.request.Request(base+path,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"Mariupol-holiday-schedule"},data=None if body is None else json.dumps(body).encode(),method="GET" if body is None else "PUT")
+              with urllib.request.urlopen(request,timeout=30) as response:return json.load(response)
+          def get(path,ref="main"):
+              obj=api(path+"?ref="+ref);return obj["sha"],json.loads(base64.b64decode(obj["content"]))
+          def update(path,old_sha,doc,comment):
+              raw=(json.dumps(doc,ensure_ascii=False,indent=2)+"\n").encode()
+              result=api(path,{"branch":"main","sha":old_sha,"message":comment,"content":base64.b64encode(raw).decode()})
+              sha,verified=get(path)
+              assert sha==result["content"]["sha"] and verified==doc
+              print("Verified commit",result["commit"]["sha"])
+          def main():
+              sha,base=get("timetables.json",BASE_REF)
+              assert sha==BASE_BLOB
+              run_tests(base)
+              now=dt.datetime.now(ZoneInfo("Europe/Moscow")).replace(tzinfo=None)
+              current_sha,current=get("timetables.json")
+              phase=select_phase(now)
+              dry=os.environ["GITHUB_EVENT_NAME"]=="push" or os.environ.get("DRY_RUN","true")=="true" and os.environ["GITHUB_EVENT_NAME"]=="workflow_dispatch"
+              if dry:
+                  for p in range(3):generate(current,base,p)
+                  print("Dry run: production unchanged")
+                  return
+              if phase is None:
+                  print("Outside authorized dates; no changes");return
+              proposal=generate(current,base,phase)
+              if proposal!=current:
+                  update("timetables.json",current_sha,proposal,"Праздничный график: "+DATES[phase])
+              else:print("Schedule already correct")
+              if now.date()>=dt.date(2027,1,11):
+                  sha,alerts=get("alerts.json")
+                  item=next((i for i in alerts.get("items",[]) if i.get("url")==CARD_URL),None)
+                  if item and not item.get("manualArchive"):
+                      item["manualArchive"]=True
+                      update("alerts.json",sha,alerts,"Перенести праздничное расписание в историю")
+          if __name__=="__main__":main()
+          PY
